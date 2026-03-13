@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curso de Teologia Inicial</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&amp;family=Lato:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes pulse-light {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+    .anim-fade-up { animation: fadeUp 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    .anim-fade-up-d1 { animation: fadeUp 0.9s 0.1s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    .anim-fade-up-d2 { animation: fadeUp 0.9s 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    .anim-fade-up-d3 { animation: fadeUp 0.9s 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    .scroll-reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+    .cta-pulse { transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .cta-pulse:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(201, 168, 76, 0.3); }
+    .card-hover { transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .card-hover:hover { transform: translateY(-8px); }
+    .gradient-text {
+      background: linear-gradient(135deg, #C9A84C 0%, #E8D48B 50%, #C9A84C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+      opacity: 0.12;
+      animation: float 8s ease-in-out infinite;
+    }
+    body { font-family: 'Lato', sans-serif; box-sizing: border-box; }
+  </style>
+  <script src="/_sdk/data_sdk.js"></script>
+ </head>
+ <body class="h-full bg-white">
+  <div id="app-wrapper" class="w-full h-full overflow-auto bg-gradient-to-b from-white via-blue-50 to-slate-50">
+   <!-- HERO -->
+   <header class="relative w-full overflow-hidden">
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://imgur.com/K3hUvRg.jpg'); opacity: 0.85;"></div>
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900" style="opacity: 0.75;"></div>
+    <div class="absolute top-0 right-0 w-96 h-96 blob" style="background: linear-gradient(135deg, #C9A84C, #E8D48B); opacity: 0.15; border-radius: 50%; filter: blur(60px); animation-delay: 0s;"></div>
+    <div class="absolute bottom-20 left-10 w-72 h-72 blob" style="background: linear-gradient(135deg, #0a3d62, #1e5f8e); opacity: 0.2; border-radius: 50%; filter: blur(70px); animation-delay: 3s;"></div>
+    <div class="relative z-10 max-w-5xl mx-auto px-6 py-32 md:py-44 text-center">
+     <div class="anim-fade-up inline-flex items-center gap-3 px-4 py-2 rounded-full mb-8" style="background: rgba(201, 168, 76, 0.15); border: 1px solid rgba(201, 168, 76, 0.3);">
+      <span class="text-xs font-bold tracking-widest uppercase" style="color: #E8D48B;">Novo Curso</span>
+     </div>
+     <h1 id="hero-title" class="anim-fade-up-d1 text-5xl md:text-7xl lg:text-8xl font-bold leading-tight text-white mb-6" style="font-family: 'Crimson Text', serif; font-weight: 600; letter-spacing: -1px;">A base sólida para<br>
+       compreender a <span class="gradient-text">fé cristã</span></h1>
+     <p id="hero-subtitle" class="anim-fade-up-d2 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed" style="color: rgba(255, 255, 255, 0.85); font-weight: 300;">Estude os fundamentos bíblicos e doutrinários com linguagem clara, acessível e profundidade acadêmica.</p>
+     <div class="anim-fade-up-d3 mt-12 flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#lead-form" id="hero-cta" class="cta-pulse inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold text-base" style="background: linear-gradient(135deg, #E8D48B, #C9A84C); color: #1a1f35; box-shadow: 0 12px 40px rgba(201, 168, 76, 0.35);"><span>Quero começar</span><i data-lucide="arrow-right" style="width:18px;height:18px;"></i></a> <a href="#para-quem" class="cta-pulse inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold text-base" style="background: rgba(255, 255, 255, 0.1); color: white; border: 1px solid rgba(255, 255, 255, 0.2);"><span>Saiba mais</span></a>
+     </div>
+    </div>
+   </header>
+   <main>
+    <!-- DESCRIPTION -->
+    <section class="w-full py-24 md:py-32 px-6" style="background: linear-gradient(180deg, rgba(10, 21, 37, 0.8) 0%, rgba(6, 16, 42, 0.15) 30%, rgba(255, 255, 255, 1) 100%);">
+     <div class="scroll-reveal max-w-3xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background: rgba(201, 168, 76, 0.1); border: 1px solid rgba(201, 168, 76, 0.2);">
+       <i data-lucide="sparkles" style="width:16px;height:16px;color:#C9A84C;"></i> <span class="text-xs font-semibold uppercase tracking-wide" style="color:#C9A84C;">Curso Certificado</span>
+      </div>
+      <p id="description-text" class="text-lg md:text-xl leading-relaxed" style="color: #1a1f35; line-height: 1.9; font-weight: 300;">O Curso de Teologia Inicial foi desenvolvido para quem deseja construir uma compreensão sólida das Escrituras e das doutrinas cristãs essenciais. Com uma abordagem clara e didática, o curso une conhecimento acadêmico com aplicação prática para a vida cristã.</p>
+     </div>
+    </section><!-- PARA QUEM É -->
+    <section id="para-quem" class="w-full py-24 md:py-32 px-6" style="background: linear-gradient(180deg, rgba(6, 16, 42, 0.03) 0%, rgba(13, 46, 94, 0.05) 100%);">
+     <div class="max-w-6xl mx-auto">
+      <div class="scroll-reveal text-center mb-20">
+       <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background: rgba(201, 168, 76, 0.1); border: 1px solid rgba(201, 168, 76, 0.2);">
+        <i data-lucide="users" style="width:16px;height:16px;color:#C9A84C;"></i> <span class="text-xs font-semibold uppercase tracking-wide" style="color:#C9A84C;">Ideal Para</span>
+       </div>
+       <h2 id="target-title" class="text-5xl md:text-6xl font-bold" style="font-family:'Crimson Text',serif; color:#1a1f35; font-weight: 600;">Para quem é este curso?</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+       <div class="scroll-reveal card-hover bg-white rounded-2xl p-8 border border-slate-100" style="box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);">
+        <div class="w-16 h-16 rounded-2xl mb-6 flex items-center justify-center" style="background: linear-gradient(135deg, rgba(201, 168, 76, 0.12), rgba(232, 212, 139, 0.08));">
+         <i data-lucide="user" style="width:32px;height:32px;color:#C9A84C;"></i>
+        </div>
+        <h3 class="font-bold text-xl mb-3" style="color:#1a1f35; font-family:'Crimson Text',serif;">Iniciantes na fé</h3>
+        <p class="text-sm leading-relaxed" style="color:#4b5563; font-weight: 300;">Quem está começando sua caminhada cristã e deseja uma base sólida.</p>
+       </div>
+       <div class="scroll-reveal card-hover bg-white rounded-2xl p-8 border border-slate-100" style="box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);">
+        <div class="w-16 h-16 rounded-2xl mb-6 flex items-center justify-center" style="background: linear-gradient(135deg, rgba(201, 168, 76, 0.12), rgba(232, 212, 139, 0.08));">
+         <i data-lucide="crown" style="width:32px;height:32px;color:#C9A84C;"></i>
+        </div>
+        <h3 class="font-bold text-xl mb-3" style="color:#1a1f35; font-family:'Crimson Text',serif;">Líderes de igreja</h3>
+        <p class="text-sm leading-relaxed" style="color:#4b5563; font-weight: 300;">Pastores e líderes que querem aprofundar seu conhecimento teológico.</p>
+       </div>
+       <div class="scroll-reveal card-hover bg-white rounded-2xl p-8 border border-slate-100" style="box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);">
+        <div class="w-16 h-16 rounded-2xl mb-6 flex items-center justify-center" style="background: linear-gradient(135deg, rgba(201, 168, 76, 0.12), rgba(232, 212, 139, 0.08));">
+         <i data-lucide="heart-handshake" style="width:32px;height:32px;color:#C9A84C;"></i>
+        </div>
+        <h3 class="font-bold text-xl mb-3" style="color:#1a1f35; font-family:'Crimson Text',serif;">Obreiros</h3>
+        <p class="text-sm leading-relaxed" style="color:#4b5563; font-weight: 300;">Servos que desejam servir com maior preparo e entendimento bíblico.</p>
+       </div>
+       <div class="scroll-reveal card-hover bg-white rounded-2xl p-8 border border-slate-100" style="box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);">
+        <div class="w-16 h-16 rounded-2xl mb-6 flex items-center justify-center" style="background: linear-gradient(135deg, rgba(201, 168, 76, 0.12), rgba(232, 212, 139, 0.08));">
+         <i data-lucide="book-marked" style="width:32px;height:32px;color:#C9A84C;"></i>
+        </div>
+        <h3 class="font-bold text-xl mb-3" style="color:#1a1f35; font-family:'Crimson Text',serif;">Estudiosos</h3>
+        <p class="text-sm leading-relaxed" style="color:#4b5563; font-weight: 300;">Quem busca conhecimento bíblico sólido para crescer na fé.</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- O QUE VOCÊ VAI APRENDER -->
+    <section class="w-full py-24 md:py-32 px-6">
+     <div class="max-w-6xl mx-auto">
+      <div class="scroll-reveal text-center mb-20">
+       <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background: rgba(201, 168, 76, 0.1); border: 1px solid rgba(201, 168, 76, 0.2);">
+        <i data-lucide="lightbulb" style="width:16px;height:16px;color:#C9A84C;"></i> <span class="text-xs font-semibold uppercase tracking-wide" style="color:#C9A84C;">Aprendizado</span>
+       </div>
+       <h2 id="learn-title" class="text-5xl md:text-6xl font-bold" style="font-family:'Crimson Text',serif; color:#1a1f35; font-weight: 600;">O que você vai aprender</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+       <div class="scroll-reveal card-hover bg-white rounded-2xl p-8 border border-slate-100" style="box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);">
+        <div class="flex gap-6">
+         <div class="flex-shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center font-bold text-xl" style="background: linear-gradient(135deg, rgba(201, 168, 76, 0.15), rgba(232, 212, 139, 0.1)); color: #C9A84C;">
+          01
+         </div>
+         <div>
+          <h3 class="font-bold text-xl mb-2" style="color:#1a1f35; font-family:'Crimson Text',serif;">Fundamentos da Fé</h3>
+          <p class="text-sm leading-relaxed" style="color:#4b5563; font-weight: 300;">Compreenda os pilares essenciais que sustentam a fé cristã ao longo dos séculos.</p>
+         </div>
+        </div>
+       </div>
+       <div class="scroll-reveal card-hover bg-white rounded-2xl p-8 border border-slate-100" style="box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);">
+        <div class="flex gap-6">
+         <div class="flex-shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center font-bold text-xl" style="background: linear-gradient(135deg, rgba(201, 168, 76, 0.15), rgba(232, 212, 139, 0.1)); color: #C9A84C;">
+          02
+         </div>
+         <div>
+          <h3 class="font-bold text-xl mb-2" style="color:#1a1f35; font-family:'Crimson Text',serif;">Teologia Bíblica</h3>
+          <p class="text-sm leading-relaxed" style="color:#4b5563; font-weight: 300;">Estude a narrativa redentora de Deus do Gênesis ao Apocalipse de forma integrada.</p>
+         </div>
+        </div>
+       </div>
+       <div class="scroll-reveal card-hover bg-white rounded-2xl p-8 border border-slate-100" style="box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);">
+        <div class="flex gap-6">
+         <div class="flex-shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center font-bold text-xl" style="background: linear-gradient(135deg, rgba(201, 168, 76, 0.15), rgba(232, 212, 139, 0.1)); color: #C9A84C;">
+          03
+         </div>
+         <div>
+          <h3 class="font-bold text-xl mb-2" style="color:#1a1f35; font-family:'Crimson Text',serif;">Doutrinas Essenciais</h3>
+          <p class="text-sm leading-relaxed" style="color:#4b5563; font-weight: 300;">Aprenda sobre Trindade, salvação, eclesiologia e escatologia com clareza.</p>
+         </div>
+        </div>
+       </div>
+       <div class="scroll-reveal card-hover bg-white rounded-2xl p-8 border border-slate-100" style="box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);">
+        <div class="flex gap-6">
+         <div class="flex-shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center font-bold text-xl" style="background: linear-gradient(135deg, rgba(201, 168, 76, 0.15), rgba(232, 212, 139, 0.1)); color: #C9A84C;">
+          04
+         </div>
+         <div>
+          <h3 class="font-bold text-xl mb-2" style="color:#1a1f35; font-family:'Crimson Text',serif;">Hermenêutica Bíblica</h3>
+          <p class="text-sm leading-relaxed" style="color:#4b5563; font-weight: 300;">Domine princípios de interpretação para uma leitura fiel das Escrituras.</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- OBJETIVO -->
+    <section class="w-full py-24 md:py-32 px-6" style="background: linear-gradient(135deg, #1a2f4a 0%, #0f1f35 50%, #0a1525 100%);">
+     <div class="scroll-reveal max-w-3xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background: rgba(201, 168, 76, 0.15); border: 1px solid rgba(201, 168, 76, 0.3);">
+       <i data-lucide="target" style="width:16px;height:16px;color:#E8D48B;"></i> <span class="text-xs font-semibold uppercase tracking-wide" style="color:#E8D48B;">Propósito</span>
+      </div>
+      <h2 id="objective-title" class="text-5xl md:text-6xl font-bold text-white mb-8" style="font-family:'Crimson Text',serif; font-weight: 600;">Objetivo do Curso</h2>
+      <p id="objective-text" class="text-lg leading-relaxed" style="color: rgba(255, 255, 255, 0.85); font-weight: 300; line-height: 1.9;">Capacitar cristãos com uma compreensão clara e fundamentada das Escrituras e das doutrinas da fé, formando uma base teológica sólida que transforma tanto o entendimento quanto a prática da vida cristã. Ao concluir, o aluno estará preparado para ensinar, liderar e viver com convicção bíblica.</p>
+     </div>
+    </section>
+   </main><!-- LEAD CAPTURE SECTION -->
+   <section id="lead-form" class="w-full py-28 md:py-36 px-6" style="background: linear-gradient(135deg, #1a2f4a 0%, #0f1f35 50%, #0a1525 100%);">
+    <div class="max-w-2xl mx-auto">
+     <div class="scroll-reveal text-center mb-12">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background: rgba(201, 168, 76, 0.15); border: 1px solid rgba(201, 168, 76, 0.3);">
+       <i data-lucide="mail" style="width:16px;height:16px;color:#E8D48B;"></i> <span class="text-xs font-semibold uppercase tracking-wide" style="color:#E8D48B;">Inscrição</span>
+      </div>
+      <h2 id="lead-title" class="text-5xl md:text-6xl font-bold text-white mb-4" style="font-family:'Crimson Text',serif; font-weight: 600;">Receba acesso gratuito</h2>
+      <p id="lead-description" class="text-lg leading-relaxed" style="color: rgba(255, 255, 255, 0.75); font-weight: 300;">Preencha seus dados e um de nossos consultores entrará em contato via WhatsApp com informações sobre o curso.</p>
+     </div>
+     <form id="lead-form-element" class="scroll-reveal bg-white rounded-3xl p-8 md:p-12" style="box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);">
+      <div class="space-y-6">
+       <div><label for="lead-name" class="block text-sm font-semibold mb-2" style="color: #1a1f35;">Seu nome completo</label> <input type="text" id="lead-name" name="name" required placeholder="João da Silva" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2" style="focus-ring-color: #C9A84C; color: #1a1f35;">
+       </div>
+       <div><label for="lead-email" class="block text-sm font-semibold mb-2" style="color: #1a1f35;">Seu melhor e-mail</label> <input type="email" id="lead-email" name="email" required placeholder="seu.email@exemplo.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2" style="focus-ring-color: #C9A84C; color: #1a1f35;">
+       </div>
+       <div><label for="lead-phone" class="block text-sm font-semibold mb-2" style="color: #1a1f35;">Seu WhatsApp</label> <input type="tel" id="lead-phone" name="phone" required placeholder="(11) 9 9999-9999" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2" style="focus-ring-color: #C9A84C; color: #1a1f35;">
+       </div>
+       <div><label for="lead-interest" class="block text-sm font-semibold mb-2" style="color: #1a1f35;">Como você conheceu o curso?</label> <select id="lead-interest" name="interest" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2" style="focus-ring-color: #C9A84C; color: #1a1f35;"> <option value="">Selecione uma opção</option> <option value="instagram">Instagram</option> <option value="facebook">Facebook</option> <option value="google">Google</option> <option value="amigo">Indicação de amigo</option> <option value="outro">Outro</option> </select>
+       </div>
+       <div class="flex items-start gap-3"><input type="checkbox" id="lead-consent" name="consent" required class="mt-1" style="accent-color: #C9A84C;"> <label for="lead-consent" class="text-xs" style="color: #4b5563;">Concordo em receber informações sobre o curso via WhatsApp e e-mail</label>
+       </div>
+      </div><button type="submit" id="lead-submit" class="cta-pulse w-full mt-8 px-6 py-4 rounded-2xl font-bold text-base inline-flex items-center justify-center gap-2" style="background: linear-gradient(135deg, #C9A84C, #E8D48B); color: #1a1f35; box-shadow: 0 12px 40px rgba(201, 168, 76, 0.3);"><span id="lead-button-text">Enviar meu interesse</span><i data-lucide="send" style="width:18px;height:18px;"></i></button>
+      <p class="text-xs text-center mt-4" style="color: #4b5563;">Seus dados estão seguros. Não compartilhamos com terceiros.</p>
+     </form>
+    </div>
+   </section><!-- CTA FINAL -->
+   <section id="inscricao" class="w-full py-28 md:py-36 px-6" style="background: linear-gradient(180deg, #ffffff 0%, #f8f9fc 100%);">
+    <div class="scroll-reveal max-w-2xl mx-auto text-center">
+     <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8" style="background: rgba(201, 168, 76, 0.1); border: 1px solid rgba(201, 168, 76, 0.2);">
+      <i data-lucide="check-circle" style="width:16px;height:16px;color:#C9A84C;"></i> <span class="text-xs font-semibold uppercase tracking-wide" style="color:#C9A84C;">Comece Agora</span>
+     </div>
+     <h2 class="text-5xl md:text-6xl font-bold mb-6" style="font-family:'Crimson Text',serif; color:#1a1f35; font-weight: 600;">Transforme sua fé</h2>
+     <p class="text-lg mb-10 leading-relaxed" style="color:#4b5563; font-weight: 300;">Dê o primeiro passo rumo a uma compreensão mais profunda da Palavra de Deus.</p><a href="#inscricao" id="footer-cta" class="cta-pulse inline-flex items-center justify-center gap-2 px-10 py-5 rounded-2xl font-bold text-base" style="background: linear-gradient(135deg, #C9A84C, #E8D48B); color: #1a1f35; box-shadow: 0 12px 40px rgba(201, 168, 76, 0.3);"><span id="footer-cta-text">Quero começar o curso</span><i data-lucide="arrow-right" style="width:18px;height:18px;"></i></a>
+     <p class="mt-8 text-sm" style="color:#4b5563; font-weight: 300;">Inscrições abertas · Vagas limitadas</p>
+    </div>
+   </section><!-- FOOTER -->
+   <footer class="w-full py-8 px-6 text-center border-t border-slate-200">
+    <p class="text-sm" style="color: #4b5563;">© 2025 Curso de Teologia Inicial. Todos os direitos reservados.</p>
+   </footer>
+  </div>
+  <script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+  lucide.createIcons();
+
+  const defaultConfig = {
+    background_color: '#1a2f4a',
+    surface_color: '#FFFFFF',
+    text_color: '#1a1f35',
+    primary_action_color: '#C9A84C',
+    secondary_action_color: '#0f1f35',
+    font_family: 'Crimson Text',
+    font_size: 16,
+    hero_title: 'A base sólida para compreender a fé cristã',
+    hero_subtitle: 'Estude os fundamentos bíblicos e doutrinários com linguagem clara, acessível e profundidade acadêmica.',
+    description_text: 'O Curso de Teologia Inicial foi desenvolvido para quem deseja construir uma compreensão sólida das Escrituras e das doutrinas cristãs essenciais. Com uma abordagem clara e didática, o curso une conhecimento acadêmico com aplicação prática para a vida cristã.',
+    cta_button_text: 'Quero começar o curso',
+    whatsapp_number: '+55 11 999999999',
+    target_section_title: 'Para quem é este curso?',
+    learn_section_title: 'O que você vai aprender',
+    objective_section_title: 'Objetivo do Curso',
+    objective_text: 'Capacitar cristãos com uma compreensão clara e fundamentada das Escrituras e das doutrinas da fé, formando uma base teológica sólida que transforma tanto o entendimento quanto a prática da vida cristã. Ao concluir, o aluno estará preparado para ensinar, liderar e viver com convicção bíblica.',
+    lead_title: 'Receba acesso gratuito',
+    lead_description: 'Preencha seus dados e um de nossos consultores entrará em contato via WhatsApp com informações sobre o curso.',
+    lead_button_text: 'Enviar meu interesse'
+  };
+
+  // Handle lead form submission
+  document.getElementById('lead-form-element').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('lead-name').value;
+    const email = document.getElementById('lead-email').value;
+    const phone = document.getElementById('lead-phone').value;
+    const interest = document.getElementById('lead-interest').value;
+    
+    const message = `Olá! Tenho interesse no Curso de Teologia Inicial.\n\nNome: ${name}\nEmail: ${email}\nTelefone: ${phone}\nComo conheceu: ${interest}`;
+    const whatsappNumber = window.elementSdk?.config?.whatsapp_number || defaultConfig.whatsapp_number;
+    const cleanNumber = whatsappNumber.replace(/\D/g, '');
+    const whatsappUrl = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+  });
+
+  // Handle WhatsApp buttons
+  function createWhatsappLink() {
+    const whatsappNumber = window.elementSdk?.config?.whatsapp_number || defaultConfig.whatsapp_number;
+    const cleanNumber = whatsappNumber.replace(/\D/g, '');
+    return `https://wa.me/${cleanNumber}?text=Olá! Tenho interesse no Curso de Teologia Inicial.`;
+  }
+
+  document.getElementById('hero-cta').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('lead-form').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.getElementById('whatsapp-final-cta').href = createWhatsappLink();
+
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => {
+      const c = key => config[key] || defaultConfig[key];
+      
+      document.getElementById('hero-title').textContent = c('hero_title');
+      document.getElementById('hero-subtitle').textContent = c('hero_subtitle');
+      document.getElementById('description-text').textContent = c('description_text');
+      document.getElementById('target-title').textContent = c('target_section_title');
+      document.getElementById('learn-title').textContent = c('learn_section_title');
+      document.getElementById('objective-title').textContent = c('objective_section_title');
+      document.getElementById('objective-text').textContent = c('objective_text');
+      document.getElementById('lead-title').textContent = c('lead_title');
+      document.getElementById('lead-description').textContent = c('lead_description');
+      document.getElementById('lead-button-text').textContent = c('lead_button_text');
+
+      document.querySelectorAll('#hero-cta span').forEach(el => {
+        el.textContent = c('cta_button_text');
+      });
+
+      document.getElementById('whatsapp-final-cta').href = createWhatsappLink();
+
+      const primary = c('primary_action_color');
+      document.getElementById('hero-cta').style.background = `linear-gradient(135deg, ${primary}, ${lightenColor(primary, 15)})`;
+    },
+    mapToCapabilities: (config) => {
+      const c = key => config[key] || defaultConfig[key];
+      return {
+        recolorables: [
+          { get: () => c('background_color'), set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => c('surface_color'), set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => c('text_color'), set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => c('primary_action_color'), set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+          { get: () => c('secondary_action_color'), set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } },
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => c('font_family'),
+          set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => c('font_size'),
+          set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      };
+    },
+    mapToEditPanelValues: (config) => {
+      const c = key => config[key] || defaultConfig[key];
+      return new Map([
+        ['hero_title', c('hero_title')],
+        ['hero_subtitle', c('hero_subtitle')],
+        ['description_text', c('description_text')],
+        ['cta_button_text', c('cta_button_text')],
+        ['whatsapp_number', c('whatsapp_number')],
+        ['target_section_title', c('target_section_title')],
+        ['learn_section_title', c('learn_section_title')],
+        ['objective_section_title', c('objective_section_title')],
+        ['objective_text', c('objective_text')],
+        ['lead_title', c('lead_title')],
+        ['lead_description', c('lead_description')],
+        ['lead_button_text', c('lead_button_text')],
+      ]);
+    }
+  });
+
+  function lightenColor(hex, percent) {
+    hex = hex.replace('#', '');
+    let r = parseInt(hex.substring(0, 2), 16), g = parseInt(hex.substring(2, 4), 16), b = parseInt(hex.substring(4, 6), 16);
+    r = Math.min(255, r + Math.round((255 - r) * percent / 100));
+    g = Math.min(255, g + Math.round((255 - g) * percent / 100));
+    b = Math.min(255, b + Math.round((255 - b) * percent / 100));
+    return `#${r.toString(16).padStart(2,'0')}${g.toString(16).padStart(2,'0')}${b.toString(16).padStart(2,'0')}`;
+  }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9dbd747bf2146290',t:'MTc3MzQzMDI0NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
